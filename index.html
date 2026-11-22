@@ -1,0 +1,262 @@
+<!doctype html>
+<!--
+  声记 VoiceLog 隐私政策（中文 / 日本語 / English）
+  同一个文件两处用：1) 打进 App，设置 →「隐私政策」里显示；2) 放到网上，App Store Connect 填它的网址。
+  联系邮箱 support@dmiman.com（Cloudflare 邮件路由转发）。网上版本：https://datieguo2346.github.io/voicelog-privacy/ 。内容改动时同步改「生效日期」，并同步到 voicelog-privacy 仓库。
+  内容要和 PrivacyInfo.xcprivacy、设置里的隐私说明一致。
+-->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>声记 VoiceLog 隐私政策</title>
+<style>
+  :root {
+    --bg: #F4F2EF; --card: #FFFFFF; --text: #1F1B17; --muted: #6E665E;
+    --accent: #F07B2E; --soft: #FDEBDD; --line: #ECE8E3;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171513; --card: #24211E; --text: #F2EEE9; --muted: #A69D93;
+            --accent: #F59A5B; --soft: #3A2A1E; --line: #33302C; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+  .tabs { display: flex; gap: 6px; background: var(--card); border-radius: 999px; padding: 4px; width: fit-content; margin-bottom: 20px; }
+  .tabs button {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .tabs button[aria-pressed="true"] { background: var(--soft); color: var(--accent); font-weight: 600; }
+  h1 { font-size: 26px; line-height: 1.3; margin: 0 0 4px; }
+  .date { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+  .summary { background: var(--soft); border-radius: 18px; padding: 16px 18px; margin-bottom: 20px; }
+  .summary p { margin: 0; }
+  section { background: var(--card); border-radius: 18px; padding: 4px 18px 10px; margin-bottom: 12px; }
+  h2 { font-size: 17px; margin: 14px 0 4px; }
+  p, li { color: var(--text); }
+  ul { padding-left: 1.2em; margin: 6px 0; }
+  li { margin: 3px 0; }
+  .muted { color: var(--muted); font-size: 14px; }
+  a { color: var(--accent); }
+  [data-lang] { display: none; }
+  [data-lang].on { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="tabs" aria-label="Language">
+    <button type="button" data-set="zh">中文</button>
+    <button type="button" data-set="ja">日本語</button>
+    <button type="button" data-set="en">English</button>
+  </nav>
+
+  <!-- ============ 中文 ============ -->
+  <article data-lang="zh" lang="zh-Hans">
+    <h1>声记 VoiceLog 隐私政策</h1>
+    <p class="date">生效日期：2026 年 11 月 19 日</p>
+    <div class="summary"><p><b>一句话：</b>声记没有账号、没有开发者服务器、没有广告和跟踪。录音和整理结果只存在你的 iPhone 上，开发者收不到任何数据。只有你自己在「高级」里填了 OpenAI 或 Anthropic 的 API Key，转写出来的文字才会从你的手机直接发给那家公司。</p></div>
+
+    <section>
+      <h2>1. 录音</h2>
+      <ul>
+        <li>你开启记录后，声记会持续使用麦克风，但只保存有人说话的片段，安静的部分直接丢弃。</li>
+        <li>录音以音频文件的形式保存在 App 自己的存储空间里，不会上传。</li>
+        <li>录音期间，iPhone 状态栏会显示系统的橙色麦克风提示。你可以随时在 App 里暂停或停止。</li>
+        <li>录音里可能有别人的声音。请遵守你所在地区关于录音的法律，必要时先征得对方同意。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. 转写和整理</h2>
+      <ul>
+        <li><b>转写</b>：使用 iPhone 系统自带的语音识别，在本机完成。语音识别需要的语言模型由 iOS 下载和管理。</li>
+        <li><b>整理成事件、待办、日记和问答</b>：默认使用 iPhone 本机的 Apple 智能模型，在本机完成，不联网。</li>
+        <li><b>可选：自己的 API Key</b>。如果你在「设置 → 高级」里填了 OpenAI、Anthropic（或兼容 OpenAI 接口的服务）的 Key，需要整理或提问时，相关的<b>转写文字</b>（不含音频）会通过 HTTPS 从你的手机直接发送给你选的服务商，适用对方的隐私政策。开发者不会经手这些数据。Key 保存在 iPhone 的钥匙串里。删掉 Key 就会停止发送。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. 存储、保留和删除</h2>
+      <ul>
+        <li>所有数据（音频、转写文字、事件、待办、日记、设置）都在 App 的本机存储里。</li>
+        <li>音频按你设置的天数自动删除（默认 7 天），转写文字和整理结果会保留，直到你删除。</li>
+        <li>你可以在「设置 → 存储」导出全部记录，或一键清空所有数据。删除 App 也会删除全部数据。</li>
+        <li>如果你开启了 iCloud 云备份或用电脑备份 iPhone，App 数据会和其他 App 一样包含在设备备份里，由 Apple 按其政策保管。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. 权限</h2>
+      <ul>
+        <li><b>麦克风</b>：录音。</li>
+        <li><b>语音识别</b>：在本机把录音转成文字。</li>
+        <li><b>通知</b>（可选）：待办到期提醒，在本机生成。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. 开发者收集的数据</h2>
+      <p>无。声记不收集、不出售、不共享任何个人数据，不包含广告或第三方统计、跟踪代码，也不使用任何第三方库。</p>
+    </section>
+
+    <section>
+      <h2>6. 儿童</h2>
+      <p>声记不面向儿童，也不会有意收集儿童的信息。</p>
+    </section>
+
+    <section>
+      <h2>7. 政策变更和联系方式</h2>
+      <p>本政策如有变更，会更新本页面并修改上面的生效日期。有任何问题，请联系：<a href="mailto:support@dmiman.com">support@dmiman.com</a></p>
+    </section>
+  </article>
+
+  <!-- ============ 日本語 ============ -->
+  <article data-lang="ja" lang="ja">
+    <h1>声記 VoiceLog プライバシーポリシー</h1>
+    <p class="date">施行日：2026年11月19日</p>
+    <div class="summary"><p><b>要点：</b>声記にはアカウントも開発者のサーバーもなく、広告やトラッキングもありません。録音と整理結果はお使いの iPhone の中だけに保存され、開発者がデータを受け取ることはありません。ご自身で「詳細設定」に OpenAI または Anthropic の API キーを入力した場合に限り、文字起こしされたテキストがお使いの端末からその会社へ直接送信されます。</p></div>
+
+    <section>
+      <h2>1. 録音</h2>
+      <ul>
+        <li>記録を開始すると、声記はマイクを使い続けますが、人が話している部分だけを保存し、無音の部分は破棄します。</li>
+        <li>録音は音声ファイルとしてアプリ内のストレージに保存され、アップロードされることはありません。</li>
+        <li>録音中は iPhone のステータスバーにシステムのオレンジ色のマイク表示が出ます。アプリからいつでも一時停止・停止できます。</li>
+        <li>録音には他の人の声が含まれることがあります。お住まいの地域の録音に関する法令を守り、必要に応じて相手の同意を得てください。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. 文字起こしと整理</h2>
+      <ul>
+        <li><b>文字起こし</b>：iPhone に内蔵された音声認識を使い、端末内で行います。音声認識に必要な言語モデルは iOS がダウンロード・管理します。</li>
+        <li><b>出来事・ToDo・日記・質問への回答の作成</b>：標準では iPhone 内の Apple Intelligence のモデルを使い、端末内で処理します（通信しません）。</li>
+        <li><b>任意：ご自身の API キー</b>。「設定 → 詳細設定」で OpenAI・Anthropic（または OpenAI 互換のサービス）のキーを入力した場合、整理や質問のときに関係する<b>文字起こしテキスト</b>（音声は含みません）が HTTPS でお使いの端末から選択したサービスへ直接送信され、そのサービスのプライバシーポリシーが適用されます。開発者がこのデータを受け取ることはありません。キーは iPhone のキーチェーンに保存され、削除すると送信は止まります。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. 保存・保持・削除</h2>
+      <ul>
+        <li>すべてのデータ（音声、文字起こし、出来事、ToDo、日記、設定）はアプリ内のストレージに保存されます。</li>
+        <li>音声は設定した日数が過ぎると自動で削除されます（標準は7日）。文字起こしと整理結果は削除するまで残ります。</li>
+        <li>「設定 → ストレージ」から全記録の書き出しや全データの消去ができます。アプリを削除するとすべてのデータも削除されます。</li>
+        <li>iCloud バックアップやパソコンへのバックアップを有効にしている場合、アプリのデータは他のアプリと同様に端末のバックアップに含まれ、Apple のポリシーに従って保管されます。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. アクセス許可</h2>
+      <ul>
+        <li><b>マイク</b>：録音のため。</li>
+        <li><b>音声認識</b>：端末内で録音を文字にするため。</li>
+        <li><b>通知</b>（任意）：ToDo の期限のお知らせ。端末内で作成されます。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. 開発者が収集するデータ</h2>
+      <p>ありません。声記は個人データを収集・販売・共有せず、広告や第三者の解析・トラッキングのコードも、第三者のライブラリも含みません。</p>
+    </section>
+
+    <section>
+      <h2>6. お子さまについて</h2>
+      <p>声記はお子さま向けのアプリではなく、お子さまの情報を意図的に収集することはありません。</p>
+    </section>
+
+    <section>
+      <h2>7. 変更とお問い合わせ</h2>
+      <p>本ポリシーを変更する場合は、このページを更新し、上記の施行日を改めます。ご質問はこちらまで：<a href="mailto:support@dmiman.com">support@dmiman.com</a></p>
+    </section>
+  </article>
+
+  <!-- ============ English ============ -->
+  <article data-lang="en" lang="en">
+    <h1>VoiceLog Privacy Policy</h1>
+    <p class="date">Effective date: November 19, 2026</p>
+    <div class="summary"><p><b>In short:</b> VoiceLog has no accounts, no developer servers, no ads and no tracking. Your recordings and everything made from them stay on your iPhone, and the developer receives no data at all. Only if you enter your own OpenAI or Anthropic API key under Advanced is transcribed text sent — directly from your iPhone to that company.</p></div>
+
+    <section>
+      <h2>1. Recording</h2>
+      <ul>
+        <li>When you turn recording on, VoiceLog keeps using the microphone but only saves the parts where someone is speaking; silence is discarded.</li>
+        <li>Recordings are saved as audio files in the app's own storage and are never uploaded.</li>
+        <li>While recording, iOS shows its orange microphone indicator in the status bar. You can pause or stop at any time in the app.</li>
+        <li>Recordings may include other people's voices. Please follow the recording laws where you live and ask for consent where required.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Transcription and organizing</h2>
+      <ul>
+        <li><b>Transcription</b> uses the speech recognition built into iOS and runs on your iPhone. iOS downloads and manages the language models it needs.</li>
+        <li><b>Events, to-dos, diary and answers</b> are made by the on-device Apple Intelligence model by default, without going online.</li>
+        <li><b>Optional: your own API key.</b> If you enter an OpenAI, Anthropic (or OpenAI-compatible) key under Settings → Advanced, the relevant <b>transcribed text</b> (never audio) is sent over HTTPS directly from your iPhone to the service you chose when organizing or answering a question, and that service's privacy policy applies. The developer never handles this data. Keys are stored in the iPhone Keychain; remove the key to stop sending.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Storage, retention and deletion</h2>
+      <ul>
+        <li>All data (audio, transcripts, events, to-dos, diary, settings) is kept in the app's storage on your iPhone.</li>
+        <li>Audio is deleted automatically after the number of days you choose (7 by default). Transcripts and organized results stay until you delete them.</li>
+        <li>Under Settings → Storage you can export all records or erase all data. Deleting the app deletes all of its data.</li>
+        <li>If you use iCloud Backup or back up your iPhone to a computer, the app's data is included in the device backup like any other app's and is kept under Apple's policies.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Permissions</h2>
+      <ul>
+        <li><b>Microphone</b>: to record.</li>
+        <li><b>Speech recognition</b>: to turn recordings into text on your iPhone.</li>
+        <li><b>Notifications</b> (optional): reminders for to-dos, created on your iPhone.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Data collected by the developer</h2>
+      <p>None. VoiceLog does not collect, sell or share personal data, and contains no ads, third-party analytics, tracking code or third-party libraries.</p>
+    </section>
+
+    <section>
+      <h2>6. Children</h2>
+      <p>VoiceLog is not directed at children and does not knowingly collect information from children.</p>
+    </section>
+
+    <section>
+      <h2>7. Changes and contact</h2>
+      <p>If this policy changes, this page will be updated along with the effective date above. Questions: <a href="mailto:support@dmiman.com">support@dmiman.com</a></p>
+    </section>
+  </article>
+
+  <p class="muted" style="text-align:center;margin-top:20px">声记 VoiceLog</p>
+</main>
+<script>
+  (function () {
+    var langs = ["zh", "ja", "en"];
+    function pick() {
+      var q = (location.search.match(/[?&]lang=(\w+)/) || [])[1];
+      if (langs.indexOf(q) >= 0) return q;
+      var n = (navigator.language || "en").toLowerCase();
+      if (n.indexOf("zh") === 0) return "zh";
+      if (n.indexOf("ja") === 0) return "ja";
+      return "en";
+    }
+    function show(l) {
+      document.querySelectorAll("[data-lang]").forEach(function (a) { a.classList.toggle("on", a.dataset.lang === l); });
+      document.querySelectorAll("[data-set]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.set === l); });
+      document.documentElement.lang = l === "zh" ? "zh-Hans" : l;
+    }
+    document.querySelectorAll("[data-set]").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.set); }); });
+    show(pick());
+  })();
+</script>
+</body>
+</html>
